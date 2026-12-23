@@ -2,28 +2,26 @@
 
 ## A. Project overview
 
-The program creates a small fleet with a car, a motorcycle and a truck. Each vehicle has a driver assigned to it. The car and motorcycle share a driver, which also shows how one driver can be associated with more than one vehicle.
-
-I used an abstract `Vehicle` class for the information all three types share. The subclasses provide their own engine messages and display their extra details. The fleet is stored in a `Vehicle[]`, so the same loop in `Main` can process all three types.
+This Java program creates a car, a motorcycle and a truck. Each vehicle has a driver. The car and motorcycle share the same driver.
 
 ## B. Class hierarchy
 
-- `Vehicle` holds the brand, year and driver reference. It declares `startEngine()` and `stopEngine()` as abstract methods and supplies the common part of `displayInfo()`.
-- `Car` adds the number of doors and the fuel type.
-- `Motorcycle` adds a flag for the sidecar.
-- `Truck` adds capacity in tonnes and the number of axles.
-- `Driver` holds the name, license number and a list of associated vehicles.
-- `Main` creates the objects, assigns the drivers and prints the results.
+- `Vehicle` is an abstract class. It stores the brand, year and driver.
+- `Car` adds the number of doors and fuel type.
+- `Motorcycle` adds a sidecar flag.
+- `Truck` adds capacity and the number of axles.
+- `Driver` stores a name, license number and a list of vehicles.
+- `Main` creates the objects and runs the fleet loop.
 
-The subclass constructors call `super(brand, year)`. Each subclass overrides the engine methods and `displayInfo()`. In the display method, `super.displayInfo()` prints the shared details before the subclass adds its own.
+The subclasses use `super` to set the brand and year. They override the engine methods and `displayInfo()` to show their own details. The fields are private. The base constructor is protected, and the driver list methods have package access.
 
-The fields are private. The base constructor is protected so subclasses can call it. The driver list update methods have default package access, which lets the classes in the same package keep the two sides of the association in sync. When a vehicle changes drivers, it is removed from the old driver's list.
+A vehicle holds one driver reference. A driver can be linked to several vehicles. This shared link shows aggregation.
 
 ![Class diagram](docs/uml-diagram.svg)
 
 ## C. Compile and run
 
-I compiled the source and ran the program in PowerShell with the following commands.
+I used these PowerShell commands to compile and run the program.
 
 ```powershell
 New-Item -ItemType Directory -Force out | Out-Null
@@ -31,32 +29,21 @@ javac -d out src/*.java
 java -cp out Main
 ```
 
-The standalone checks were run after compilation.
+The checks passed with the following commands.
 
 ```powershell
 javac -cp out -d out tests/VehicleChecks.java
 java -cp out VehicleChecks
 ```
 
-The checks passed and printed `All vehicle checks passed.` They cover the three vehicle types, shared drivers, reassignment and a null driver.
-
 ## D. Program output
 
 ![Output from Main](docs/screenshots/program-output.svg)
 
-The image shows the console output formatted for the report. Ayan appears twice with two vehicles because he is assigned to the car and motorcycle. Dana is assigned to the truck only.
+The output shows two vehicles for Ayan and one for Dana. The image contains the formatted console output.
 
 ## E. Reflection
 
-Keeping the brand and year in `Vehicle` saved some repetition in the constructors. The useful part of the array was that the loop in `Main` could call the same methods for every item. Java selected the override for the actual vehicle, which made the different messages appear without a separate type check for each one.
+Using `Vehicle` helped me avoid repeating the brand and year in every class. The loop could call the same methods for all three vehicles. Each type then printed its own message.
 
-The access modifiers took a little more thought. A protected constructor was enough for constructor chaining, while the fields could stay private. The driver list updates needed package access so the association could be maintained from `Vehicle`. I returned a read-only list to prevent callers from changing it without updating the vehicle.
-
-## Project layout
-
-```text
-src/          Java source files
-tests/        Standalone checks
-docs/         Class diagram and program output
-README.md     Project report
-```
+Choosing access levels took some thought. The protected constructor works with `super`, and the private fields stay inside their classes. The driver list is read-only for callers, so it cannot be changed by accident.
