@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+  <rect width="1000" height="480" fill="white"/>
+  <g fill="#eef5fb" stroke="#37516a" stroke-width="2">
+    <rect x="285" y="15" width="355" height="165"/><rect x="735" y="15" width="250" height="135"/>
+    <rect x="15" y="285" width="300" height="125"/><rect x="350" y="285" width="300" height="125"/><rect x="685" y="285" width="300" height="125"/>
+  </g>
+  <g stroke="#37516a" stroke-width="2" fill="none">
+    <path d="M285 48H640 M735 48H985 M15 318H315 M350 318H650 M685 318H985"/>
+    <path d="M640 90H735 M462 180V235 M165 235H835 M165 235V285 M500 235V285 M835 235V285"/>
+    <path d="M462 180L451 201H473Z" fill="white"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#1f2c3d" font-size="16">
+    <g font-size="19" font-weight="bold"><text x="297" y="39">Vehicle (abstract)</text><text x="747" y="39">Driver</text><text x="27" y="309">Car</text><text x="362" y="309">Motorcycle</text><text x="697" y="309">Truck</text></g>
+    <text x="297" y="70">- brand: String</text><text x="297" y="92">- year: int</text><text x="297" y="114">- driver: Driver</text><text x="297" y="136">+ startEngine() / stopEngine()</text><text x="297" y="158">+ displayInfo() / assignDriver()</text>
+    <text x="747" y="70">- name: String</text><text x="747" y="92">- licenseNumber: String</text><text x="747" y="114">- vehicles: List&lt;Vehicle&gt;</text><text x="747" y="136">+ displayDriverInfo()</text>
+    <text x="27" y="341">- doors: int</text><text x="27" y="363">- fuelType: String</text><text x="27" y="385">+ override engine and info methods</text>
+    <text x="362" y="341">- hasSidecar: boolean</text><text x="362" y="363">+ override engine and info methods</text>
+    <text x="697" y="341">- capacity: double</text><text x="697" y="363">- numAxles: int</text><text x="697" y="385">+ override engine and info methods</text>
+    <text x="150" y="447">Hollow triangle shows inheritance. Each vehicle has one assigned driver at a time.</text>
+  </g>
+</svg>
