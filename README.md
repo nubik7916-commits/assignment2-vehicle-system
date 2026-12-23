@@ -1,29 +1,29 @@
 # Vehicle Management System
 
-I made this Java project for Assignment 2. I used an abstract class and three subclasses to model a car, a motorcycle and a truck. I also added drivers and a small fleet array.
-
 ## A. Project overview
 
-I put the brand, year and assigned driver in `Vehicle`. I made the class abstract because I wanted each vehicle type to provide its own engine messages. I used `Driver` to store the driver's name and license number. I assigned the same driver to the car and motorcycle to show that a driver can be linked to more than one vehicle.
+The program creates a small fleet with a car, a motorcycle and a truck. Each vehicle has a driver assigned to it. The car and motorcycle share a driver, which also shows how one driver can be associated with more than one vehicle.
+
+I used an abstract `Vehicle` class for the information all three types share. The subclasses provide their own engine messages and display their extra details. The fleet is stored in a `Vehicle[]`, so the same loop in `Main` can process all three types.
 
 ## B. Class hierarchy
 
-- In `Vehicle`, I declared `startEngine()` and `stopEngine()` as abstract and wrote the common part of `displayInfo()`.
-- In `Car`, I added the door count and fuel type.
-- In `Motorcycle`, I added the sidecar flag.
-- In `Truck`, I added capacity in tonnes and the axle count.
-- In `Driver`, I kept a list of assigned vehicles. I update the list when I change a vehicle's driver.
-- In `Main`, I created the objects and looped through a `Vehicle[]`.
+- `Vehicle` holds the brand, year and driver reference. It declares `startEngine()` and `stopEngine()` as abstract methods and supplies the common part of `displayInfo()`.
+- `Car` adds the number of doors and the fuel type.
+- `Motorcycle` adds a flag for the sidecar.
+- `Truck` adds capacity in tonnes and the number of axles.
+- `Driver` holds the name, license number and a list of associated vehicles.
+- `Main` creates the objects, assigns the drivers and prints the results.
 
-I called `super(brand, year)` in each subclass constructor. I overrode the engine methods and `displayInfo()` in each subclass. I called `super.displayInfo()` before printing the details for each type.
+The subclass constructors call `super(brand, year)`. Each subclass overrides the engine methods and `displayInfo()`. In the display method, `super.displayInfo()` prints the shared details before the subclass adds its own.
 
-I kept the fields private. I made the base constructor protected so I could call it from the subclasses. I used default package access for the methods that update the driver's vehicle list.
+The fields are private. The base constructor is protected so subclasses can call it. The driver list update methods have default package access, which lets the classes in the same package keep the two sides of the association in sync. When a vehicle changes drivers, it is removed from the old driver's list.
 
 ![Class diagram](docs/uml-diagram.svg)
 
 ## C. Compile and run
 
-I compiled the source files and ran `Main` with these commands in PowerShell.
+I compiled the source and ran the program in PowerShell with the following commands.
 
 ```powershell
 New-Item -ItemType Directory -Force out | Out-Null
@@ -31,26 +31,26 @@ javac -d out src/*.java
 java -cp out Main
 ```
 
-I also compiled and ran the checks.
+The standalone checks were run after compilation.
 
 ```powershell
 javac -cp out -d out tests/VehicleChecks.java
 java -cp out VehicleChecks
 ```
 
-I got `All vehicle checks passed.` The checks cover the three vehicle types, a mixed array, shared drivers, reassignment and a null driver.
+The checks passed and printed `All vehicle checks passed.` They cover the three vehicle types, shared drivers, reassignment and a null driver.
 
 ## D. Program output
 
 ![Output from Main](docs/screenshots/program-output.svg)
 
-I used the console output from `Main` for this image. I saw two vehicles listed for Ayan and one for Dana.
+The image shows the console output formatted for the report. Ayan appears twice with two vehicles because he is assigned to the car and motorcycle. Dana is assigned to the truck only.
 
 ## E. Reflection
 
-I saved some repetition by moving the brand and year into `Vehicle`. In `Main`, I could call the same methods in the loop for every vehicle. The overridden methods printed the details for the actual vehicle type.
+Keeping the brand and year in `Vehicle` saved some repetition in the constructors. The useful part of the array was that the loop in `Main` could call the same methods for every item. Java selected the override for the actual vehicle, which made the different messages appear without a separate type check for each one.
 
-I had to decide which members the subclasses needed to access. I used a protected constructor for chaining and kept the fields private. I used default access for the driver list updates because those methods are shared within the package. I returned a read-only list so callers could not change it directly.
+The access modifiers took a little more thought. A protected constructor was enough for constructor chaining, while the fields could stay private. The driver list updates needed package access so the association could be maintained from `Vehicle`. I returned a read-only list to prevent callers from changing it without updating the vehicle.
 
 ## Project layout
 
