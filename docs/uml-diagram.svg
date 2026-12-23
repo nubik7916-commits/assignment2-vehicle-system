@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
-  <rect width="1000" height="480" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425">
+  <rect width="1000" height="425" fill="white"/>
   <g fill="#eef5fb" stroke="#37516a" stroke-width="2">
     <rect x="285" y="15" width="355" height="165"/><rect x="735" y="15" width="250" height="135"/>
     <rect x="15" y="285" width="300" height="125"/><rect x="350" y="285" width="300" height="125"/><rect x="685" y="285" width="300" height="125"/>
@@ -16,6 +16,5 @@
     <text x="27" y="341">- doors: int</text><text x="27" y="363">- fuelType: String</text><text x="27" y="385">+ override engine and info methods</text>
     <text x="362" y="341">- hasSidecar: boolean</text><text x="362" y="363">+ override engine and info methods</text>
     <text x="697" y="341">- capacity: double</text><text x="697" y="363">- numAxles: int</text><text x="697" y="385">+ override engine and info methods</text>
-    <text x="150" y="447">Hollow triangle shows inheritance. Each vehicle has one assigned driver at a time.</text>
   </g>
 </svg>
