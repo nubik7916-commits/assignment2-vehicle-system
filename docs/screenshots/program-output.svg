@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="410" viewBox="0 0 850 410">
+  <rect width="850" height="410" rx="8" fill="#181b21"/>
+  <g fill="#e8edf3" font-family="Consolas, monospace" font-size="17">
+    <text x="24" y="32">Car engine started.</text>
+    <text x="24" y="56">Toyota (2021) | Car | Doors: 4 | Fuel: Petrol</text>
+    <text x="24" y="80">Car engine stopped.</text>
+    <text x="24" y="104">Driver: Ayan Sapar | License: DL-1042 | Vehicles: 2</text>
+    <text x="24" y="152">Motorcycle engine started.</text>
+    <text x="24" y="176">Honda (2020) | Motorcycle | Sidecar: No</text>
+    <text x="24" y="200">Motorcycle engine stopped.</text>
+    <text x="24" y="224">Driver: Ayan Sapar | License: DL-1042 | Vehicles: 2</text>
+    <text x="24" y="272">Truck engine started.</text>
+    <text x="24" y="296">Volvo (2019) | Truck | Capacity: 12.5 t | Axles: 3</text>
+    <text x="24" y="320">Truck engine stopped.</text>
+    <text x="24" y="344">Driver: Dana Omar | License: DL-2086 | Vehicles: 1</text>
+  </g>
+</svg>
